@@ -64,7 +64,7 @@
 </head>
 <body>
   <div class="card">
-    <h2>🏥 Trạm Y tế Nam Sầm Sơn</h2>
+    <h2>🏥 Trạm Y tế phường Nam Sầm Sơn</h2>
     <p>Nhập số điện thoại của Bố/Mẹ và bấm bật thông báo để nhận lịch tiêm chủng tự động trên điện thoại.</p>
 
     <input type="tel" id="phoneInput" class="input-phone" placeholder="Nhập số điện thoại (VD: 0968619510)">
@@ -75,9 +75,11 @@
   </div>
 
   <script>
-    // Sẽ thay 2 giá trị này ở bước sau
-    const VAPID_PUBLIC_KEY = 'BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U';
-    const APPS_SCRIPT_URL = 'DAN_LINK_WEB_APP_APPS_SCRIPT_CUA_BAN_VAO_DAY';
+    // 1. Dán Public Key (khóa công khai) bạn vừa tạo ở vapidkeys.com vào đây
+    const VAPID_PUBLIC_KEY = 'BPDMXTnvkM5ILfV418B8ncWnre8p0WoQ_XakTon95vVufS2Moc46wAaT0hcNtQAU8y5jj5QD-sZVbI1lPb6mQDI';
+
+    // 2. Dán đường dẫn Web App Apps Script (kết thúc bằng /exec) vào đây
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIOg05GCmAxeYaxaPUim-lyoW_eiEKHC9iWS-FBN9LK7UtI3H9O765gNx4XnvCmCuO/exec';
 
     document.getElementById('openWebAppBtn').href = APPS_SCRIPT_URL;
 
@@ -134,10 +136,20 @@
           applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
         });
 
+        // Gửi SĐT + thông tin thiết bị (subscription) về Apps Script để lưu vào sheet DangKyPush
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            phone: phone,
+            subscription: subscription
+          })
+        });
+
         statusBox.style.background = '#d1e7dd';
         statusBox.style.color = '#0f5132';
-        statusBox.innerText = '✅ Thiết bị đã đăng ký nhận thông báo thành công cho SĐT: ' + phone;
-        console.log('Subscription:', JSON.stringify(subscription));
+        statusBox.innerText = '✅ Đã gửi đăng ký nhận thông báo cho SĐT: ' + phone;
       } catch (err) {
         statusBox.style.background = '#f8d7da';
         statusBox.style.color = '#842029';
