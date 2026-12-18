@@ -3,418 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trạm Y tế phường Nam Sầm Sơn</title>
+  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1a73e8">
-  <title>TYT phường Nam Sầm Sơn</title>
-  <link rel="manifest" href="manifest.json">
   <style>
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #f0f2f5;
-      margin: 0;
-      padding: 18px;
-      color: #222;
-    }
-    .card {
-      max-width: 480px;
-      margin: 18px auto;
-      background: #fff;
-      padding: 22px;
-      border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
-    }
-    h2 {
-      color: #1a73e8;
-      margin: 0 0 6px 0;
-      font-size: 1.35rem;
-      text-align: center;
-    }
-    .subtitle {
-      text-align: center;
-      color: #555;
-      font-size: 0.92rem;
-      margin: 0 0 18px 0;
-      line-height: 1.45;
-    }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    .btn {
-      display: block;
-      width: 100%;
-      box-sizing: border-box;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 9px;
-      font-size: 15.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-    .btn-view { background: #1a73e8; color: #fff; }
-    .btn-reg { background: #198754; color: #fff; }
-    .btn-unreg { background: #dc3545; color: #fff; }
-    .btn-submit { background: #0d6efd; color: #fff; margin-top: 10px; }
-    .btn-del {
-      background: #dc3545;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .panel {
-      display: none;
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 10px;
-      background: #f8f9fa;
-      border: 1px solid #dee2e6;
-    }
-    .panel-title {
-      font-weight: 700;
-      margin-bottom: 10px;
-      font-size: 1rem;
-      color: #1a73e8;
-    }
-    .input-phone {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      border: 1px solid #adb5bd;
-      border-radius: 8px;
-      font-size: 16px;
-      text-align: center;
-      background: #fff;
-    }
-    .hint {
-      font-size: 12.5px;
-      color: #666;
-      margin-top: 8px;
-      line-height: 1.4;
-    }
-    .phone-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #fff;
-      border: 1px solid #dee2e6;
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
-    .phone-num {
-      font-size: 16px;
-      font-weight: 700;
-      color: #111;
-    }
-    .phone-time {
-      font-size: 12px;
-      color: #666;
-    }
-    .notif-item {
-      background: #fff;
-      border-left: 4px solid #1a73e8;
-      border-radius: 8px;
-      padding: 11px 12px;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-    }
-    .notif-head {
-      font-size: 12px;
-      color: #666;
-      margin-bottom: 4px;
-    }
-    .notif-title {
-      font-weight: 700;
-      color: #0f5132;
-      margin-bottom: 4px;
-      font-size: 14.5px;
-    }
-    .notif-body {
-      font-size: 14px;
-      color: #222;
-      line-height: 1.45;
-      white-space: pre-line;
-    }
-    .status {
-      margin-top: 14px;
-      font-size: 14px;
-      padding: 12px;
-      border-radius: 8px;
-      display: none;
-      line-height: 1.45;
-    }
-    .status.ok {
-      display: block;
-      background: #d1e7dd;
-      color: #0f5132;
-      border: 1px solid #badbcc;
-    }
-    .status.err {
-      display: block;
-      background: #f8d7da;
-      color: #842029;
-      border: 1px solid #f5c2c7;
-    }
-    .status.info {
-      display: block;
-      background: #e7f1ff;
-      color: #084298;
-      border: 1px solid #b6d4fe;
-    }
+    html, body { margin: 0; padding: 0; height: 100%; display: flex; flex-direction: column; font-family: Arial, sans-serif; }
+    .pwa-bar { background: #0f172a; color: #fff; padding: 8px 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pwa-bar input { height: 34px; border-radius: 6px; border: none; padding: 0 10px; min-width: 190px; }
+    .pwa-bar button { height: 34px; border-radius: 6px; border: none; background: #16a34a; color: #fff; font-weight: 600; padding: 0 12px; cursor: pointer; }
+    iframe { flex: 1; width: 100%; border: none; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>TYT phường Nam Sầm Sơn</h2>
-    <p class="subtitle">Hệ thống nhận và quản lý thông báo tiêm chủng trên thiết bị</p>
-
-    <div class="menu-grid">
-      <button class="btn btn-view" onclick="moXemThongBao()">Xem thông báo</button>
-      <button class="btn btn-reg" onclick="moFormDangKy()">Đăng ký nhận tin</button>
-      <button class="btn btn-unreg" onclick="moDanhSachHuy()">Hủy đăng ký</button>
-    </div>
-
-    <!-- Khu vực 1: Xem thông báo -->
-    <div id="panelThongBao" class="panel">
-      <div class="panel-title">Nội dung thông báo đã gửi</div>
-      <div id="danhSachThongBao">Đang tải...</div>
-    </div>
-
-    <!-- Khu vực 2: Đăng ký nhận tin -->
-    <div id="panelDangKy" class="panel">
-      <div class="panel-title">Đăng ký số điện thoại nhận tin</div>
-      <input type="tel" id="phoneInput" class="input-phone" placeholder="Nhập số điện thoại (VD: 0382115487)">
-      <button class="btn btn-submit" onclick="xacNhanDangKy()">Xác nhận đăng ký</button>
-      <div class="hint">
-        • Mỗi thiết bị đăng ký tối đa <strong>2 số điện thoại</strong>.<br>
-        • Mỗi số điện thoại chỉ dùng trên <strong>1 thiết bị</strong>; muốn chuyển sang máy khác hãy <strong>Hủy đăng ký</strong> ở máy cũ trước.
-      </div>
-    </div>
-
-    <!-- Khu vực 3: Hủy đăng ký -->
-    <div id="panelHuy" class="panel">
-      <div class="panel-title">Số điện thoại đã đăng ký trên máy này</div>
-      <div id="danhSachHuy">Đang tải...</div>
-    </div>
-
-    <div id="statusBox" class="status"></div>
+  <div class="pwa-bar">
+    <input id="pwaPhone" type="tel" placeholder="SĐT nhận thông báo (VD: 0382115487)">
+    <button type="button" onclick="pwaSubscribe()">🔔 Bật thông báo điện thoại</button>
+    <span id="pwaStatus" style="font-size:12.5px;"></span>
   </div>
+  <!-- Thay LINK_WEB_APP_GAS bằng URL triển khai /exec của bạn -->
+  <iframe src="https://script.google.com/macros/s/AKfycbwFqZzKf2z-6Zs2t0QBoXsGDQm7vagNJtHFT0QcWFSFfcXn4S61iGvADYZZewNOFYRs8w/exec"></iframe>
 
   <script>
     const VAPID_PUBLIC_KEY = 'BPDMXTnvkM5ILfV418B8ncWnre8p0WoQ_XakTon95vVufS2Moc46wAaT0hcNtQAU8y5jj5QD-sZVbI1lPb6mQDI';
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIOg05GCmAxeYaxaPUim-lyoW_eiEKHC9iWS-FBN9LK7UtI3H9O765gNx4XnvCmCuO/exec';
+    const GAS_PUSH_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwFqZzKf2z-6Zs2t0QBoXsGDQm7vagNJtHFT0QcWFSFfcXn4S61iGvADYZZewNOFYRs8w/exec'; // doPost nhận subscription
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(err => console.error('Lỗi SW:', err));
-      });
-    }
-
-    function hienTrangThai(loai, noiDung) {
-      const box = document.getElementById('statusBox');
-      box.className = 'status ' + loai;
-      box.innerText = noiDung;
-    }
-
-    function anTrangThai() {
-      const box = document.getElementById('statusBox');
-      box.className = 'status';
-      box.innerText = '';
-    }
-
-    function hienPanel(idCanMo) {
-      ['panelThongBao', 'panelDangKy', 'panelHuy'].forEach(id => {
-        document.getElementById(id).style.display = (id === idCanMo) ? 'block' : 'none';
-      });
-      anTrangThai();
+      navigator.serviceWorker.register('./sw.js');
     }
 
     function urlBase64ToUint8Array(base64String) {
       const padding = '='.repeat((4 - base64String.length % 4) % 4);
       const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
       const rawData = window.atob(base64);
-      const outputArray = new Uint8Array(rawData.length);
-      for (let i = 0; i < rawData.length; ++i) {
-        outputArray[i] = rawData.charCodeAt(i);
-      }
-      return outputArray;
+      return Uint8Array.from([...rawData].map(c => c.charCodeAt(0)));
     }
 
-    async function laySubscriptionHienTai(yeuCauTaoMoi) {
-      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
-        throw new Error('Trình duyệt này không hỗ trợ Web Push. Trên iPhone hãy mở bằng Safari -> Thêm vào Màn hình chính rồi mở lại.');
-      }
+    async function pwaSubscribe() {
+      const statusEl = document.getElementById('pwaStatus');
+      const phone = (document.getElementById('pwaPhone').value || '').trim();
+      if (!phone) { statusEl.textContent = 'Nhập SĐT trước.'; return; }
+
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') { statusEl.textContent = 'Bạn chưa cấp quyền thông báo.'; return; }
 
       const reg = await navigator.serviceWorker.ready;
-      let sub = await reg.pushManager.getSubscription();
-
-      if (!sub && yeuCauTaoMoi) {
-        const permission = await Notification.requestPermission();
-        if (permission !== 'granted') {
-          throw new Error('Bạn chưa cấp quyền thông báo trên thiết bị.');
-        }
-        sub = await reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-        });
-      }
-
-      return sub;
-    }
-
-    async function goiApiAppsScript(data) {
-      const res = await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(data)
+      const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
       });
-      const text = await res.text();
-      try {
-        return JSON.parse(text);
-      } catch (e) {
-        throw new Error('Phản hồi từ máy chủ không hợp lệ.');
-      }
-    }
 
-    function moFormDangKy() {
-      hienPanel('panelDangKy');
-      document.getElementById('phoneInput').focus();
-    }
-
-    async function xacNhanDangKy() {
-      const phone = document.getElementById('phoneInput').value.trim();
-      const digits = phone.replace(/\D/g, '');
-      if (!phone || digits.length < 9) {
-        hienTrangThai('err', 'Vui lòng nhập số điện thoại hợp lệ.');
-        return;
-      }
-
-      try {
-        hienTrangThai('info', 'Đang kiểm tra và đăng ký trên thiết bị...');
-        const sub = await laySubscriptionHienTai(true);
-        const kq = await goiApiAppsScript({
-          action: 'register',
+      const json = sub.toJSON();
+      await fetch(GAS_PUSH_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'registerPush',
           phone: phone,
-          subscription: sub
-        });
-
-        if (kq.success) {
-          document.getElementById('phoneInput').value = '';
-          hienTrangThai('ok', kq.message);
-        } else {
-          hienTrangThai('err', kq.message || 'Không thể đăng ký.');
-        }
-      } catch (err) {
-        hienTrangThai('err', 'Lỗi: ' + err.message);
-      }
-    }
-
-    async function moDanhSachHuy() {
-      hienPanel('panelHuy');
-      const container = document.getElementById('danhSachHuy');
-      container.innerHTML = 'Đang tải danh sách số điện thoại...';
-
-      try {
-        const sub = await laySubscriptionHienTai(false);
-        if (!sub || !sub.endpoint) {
-          container.innerHTML = '<div class="hint">Thiết bị này chưa có số điện thoại đăng ký nào.</div>';
-          return;
-        }
-
-        const kq = await goiApiAppsScript({
-          action: 'my_phones',
-          endpoint: sub.endpoint
-        });
-
-        const list = (kq && kq.phones) || [];
-        if (list.length === 0) {
-          container.innerHTML = '<div class="hint">Thiết bị này chưa có số điện thoại đăng ký nào.</div>';
-          return;
-        }
-
-        container.innerHTML = '';
-        list.forEach(item => {
-          const row = document.createElement('div');
-          row.className = 'phone-item';
-          row.innerHTML = `
-            <div>
-              <div class="phone-num">${item.phone}</div>
-              <div class="phone-time">${item.registeredAt ? 'Đăng ký: ' + item.registeredAt : ''}</div>
-            </div>
-            <button class="btn-del" onclick="huyMotSo('${item.phone}')">Hủy</button>
-          `;
-          container.appendChild(row);
-        });
-      } catch (err) {
-        container.innerHTML = '';
-        hienTrangThai('err', 'Lỗi tải danh sách: ' + err.message);
-      }
-    }
-
-    async function huyMotSo(phone) {
-      try {
-        hienTrangThai('info', 'Đang hủy đăng ký số ' + phone + '...');
-        const sub = await laySubscriptionHienTai(false);
-        const kq = await goiApiAppsScript({
-          action: 'unregister',
-          endpoint: sub ? sub.endpoint : '',
-          phone: phone
-        });
-
-        if (kq.success) {
-          await moDanhSachHuy();
-          hienTrangThai('ok', kq.message);
-        } else {
-          hienTrangThai('err', kq.message || 'Không thể hủy đăng ký.');
-        }
-      } catch (err) {
-        hienTrangThai('err', 'Lỗi: ' + err.message);
-      }
-    }
-
-    async function moXemThongBao() {
-      hienPanel('panelThongBao');
-      const container = document.getElementById('danhSachThongBao');
-      container.innerHTML = 'Đang tải nội dung thông báo...';
-
-      try {
-        const sub = await laySubscriptionHienTai(false);
-        if (!sub || !sub.endpoint) {
-          container.innerHTML = '<div class="hint">Thiết bị này chưa đăng ký số điện thoại nào nên chưa có thông báo.</div>';
-          return;
-        }
-
-        const kq = await goiApiAppsScript({
-          action: 'notifications',
-          endpoint: sub.endpoint
-        });
-
-        const items = (kq && kq.notifications) || [];
-        if (items.length === 0) {
-          container.innerHTML = '<div class="hint">Hiện chưa có thông báo nào gửi tới các số điện thoại trên thiết bị này.</div>';
-          return;
-        }
-
-        container.innerHTML = '';
-        items.forEach(n => {
-          const div = document.createElement('div');
-          div.className = 'notif-item';
-          div.innerHTML = `
-            <div class="notif-head">SĐT: <strong>${n.phone}</strong> • ${n.time}</div>
-            <div class="notif-title">${n.title}</div>
-            <div class="notif-body">${n.body}</div>
-          `;
-          container.appendChild(div);
-        });
-      } catch (err) {
-        container.innerHTML = '';
-        hienTrangThai('err', 'Lỗi tải thông báo: ' + err.message);
-      }
+          endpoint: json.endpoint,
+          p256dh: json.keys.p256dh,
+          auth: json.keys.auth,
+          platform: navigator.userAgent
+        })
+      });
+      statusEl.textContent = 'Đã đăng ký nhận thông báo cho ' + phone;
     }
   </script>
 </body>
